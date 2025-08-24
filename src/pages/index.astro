@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const siteConfig = JSON.parse('{"site":{"title":"Ask Ava","description":"Tutor services in Montreal","domain":"ask-ava.netlify.app"},"brand":{"primaryColor":"#0074cc","accentColor":"rgb(255, 139, 51)","neutralColor":"rgb(204, 204, 204)","fontHeading":"Inter, system-ui, sans-serif","fontBody":"Inter, system-ui, sans-serif","radiusScale":"rounded","themeRecipe":"utility"},"navigation":[{"label":"Home","href":"/"},{"label":"Services","href":"/#services"},{"label":"About","href":"/#about"},{"label":"Contact","href":"/#contact"}],"pages":[{"path":"/","seoTitle":"Ask Ava - Tutor in Montreal","seoDescription":"Professional Tutor services in Montreal. Contact Ask Ava today for quality work and exceptional service.","sections":[{"type":"hero","variant":"stacked","data":{"headline":"Ask Ava","subhead":"Professional Tutor services in Montreal","ctaText":"Get Free Quote","ctaHref":"/#contact"}},{"type":"features","variant":"3col","data":{"headline":"Our Services","subhead":"What we do best","features":[{"title":"Professional Service","description":"Expert Tutor solutions tailored to your needs"},{"title":"Quality Guaranteed","description":"We stand behind our work with satisfaction guarantee"},{"title":"Local Expertise","description":"Serving Montreal with local knowledge and experience"},{"title":"24/7 Emergency Support","description":"Round-the-clock assistance when you need us most"},{"title":"Competitive Pricing","description":"Fair, transparent pricing with no hidden fees"},{"title":"Licensed & Insured","description":"Full licensing and comprehensive insurance coverage for your peace of mind"}]}},{"type":"split","variant":"left","data":{"headline":"About Us","content":"Ask Ava is a trusted Tutor company serving Montreal. We deliver quality results and exceptional customer service.","image":"/placeholder-about.jpg"}},{"type":"cta-band","variant":"centered","data":{"headline":"Ready to Get Started?","subhead":"Contact us today for a free consultation and quote.","ctaText":"Contact Us","ctaHref":"/#contact"}},{"type":"contact-form","variant":"simple","data":{"headline":"Get In Touch","subhead":"Ready to get started? Contact us today for a free consultation and quote.","formFields":["name","email","phone","message"]}}]}],"assets":{"images":[{"src":"/placeholder-hero.jpg","alt":"Professional service"},{"src":"/placeholder-about.jpg","alt":"About our company"}]}}');
+---
+
+<Layout title={siteConfig.site.title} description={siteConfig.site.description}>
+  <div class="min-h-screen">
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary to-accent text-white py-20">
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-5xl font-bold mb-6">{siteConfig.pages[0].sections[0].data.headline}</h1>
+        <p class="text-xl mb-8">{siteConfig.pages[0].sections[0].data.subhead}</p>
+        <a href="#contact" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+          {siteConfig.pages[0].sections[0].data.ctaText}
+        </a>
+      </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-16">{siteConfig.pages[0].sections[1].data.headline}</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          {siteConfig.pages[0].sections[1].data.features.map((feature) => (
+            <div class="bg-white p-8 rounded-lg shadow-lg">
+              <h3 class="text-2xl font-semibold mb-4">{feature.title}</h3>
+              <p class="text-gray-600">{feature.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20">
+      <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 class="text-4xl font-bold mb-6">{siteConfig.pages[0].sections[2].data.headline}</h2>
+            <p class="text-lg text-gray-600">{siteConfig.pages[0].sections[2].data.content}</p>
+          </div>
+          <div class="bg-gray-200 h-64 rounded-lg flex items-center justify-center">
+            <span class="text-gray-500">About Image</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-20 bg-primary text-white">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-4xl font-bold mb-6">{siteConfig.pages[0].sections[3].data.headline}</h2>
+        <p class="text-xl mb-8">{siteConfig.pages[0].sections[3].data.subhead}</p>
+        <a href="#contact" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+          {siteConfig.pages[0].sections[3].data.ctaText}
+        </a>
+      </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-16">{siteConfig.pages[0].sections[4].data.headline}</h2>
+        <div class="max-w-2xl mx-auto">
+          <form class="space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+              <input type="text" placeholder="Name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+              <input type="email" placeholder="Email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+            </div>
+            <input type="tel" placeholder="Phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+            <textarea placeholder="Message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+            <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>

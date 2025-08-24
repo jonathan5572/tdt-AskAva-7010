@@ -1,0 +1,42 @@
+---
+export interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Professional business website" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: 'var(--color-primary)',
+              accent: 'var(--color-accent)',
+              neutral: 'var(--color-neutral)'
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --color-primary: #3B82F6;
+        --color-accent: #10B981;
+        --color-neutral: #6B7280;
+      }
+    </style>
+  </head>
+  <body class="bg-white text-gray-900">
+    <slot />
+  </body>
+</html>
